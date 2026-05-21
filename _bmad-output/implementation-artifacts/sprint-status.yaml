@@ -1,0 +1,66 @@
+# generated: 2026-05-17
+# last_updated: 2026-05-19
+# project: bmad01
+# project_key: NOKEY
+# tracking_system: file-system
+# story_location: _bmad-output/implementation-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created in stories folder
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review (via Dev's code-review workflow)
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+
+generated: "2026-05-17"
+last_updated: "2026-05-19"
+
+# LAST UPDATE: Story 4.2 (System-Wide Access) — code review and patches complete. Status: done.
+project: bmad01
+project_key: NOKEY
+tracking_system: file-system
+story_location: "_bmad-output/implementation-artifacts"
+
+development_status:
+  # === Epic 1: Core Foundation ===
+  epic-1: done
+  0-0-design-system-foundation: done
+  0-1-project-conventions-repository-setup: done
+  1-1-login-authentication: done
+  1-2-role-based-access-control-admin-user-management: done
+  1-3-project-management: done
+  1-4-infrastructure-deployment-setup: done
+  epic-1-retrospective: done
+
+  # === Epic 2: Time Entry & Team Management ===
+  epic-2: done
+  2-1-team-assignment-project-visibility: done
+  2-2a-basic-time-entry: done
+  2-2b-advanced-time-entry-back-entry-split-time: done
+  2-2c-time-entry-management-edit-approval-lock: done
+  2-3-push-notification-system: done
+  epic-2-retrospective: optional
+
+  # === Epic 3: Approval & Reporting ===
+  epic-3: in-progress
+  3-1-pm-approval-flow: done
+  3-2-pm-dashboard-resubmission-pmo-override: done
+  3-3-reporting-export: done
+  epic-3-retrospective: optional
+
+  # === Epic 4: System Administration ===
+  epic-4: in-progress
+  4-1-holiday-calendar-management: done
+  4-2-system-wide-access: done
+  epic-4-retrospective: optional

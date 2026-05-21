@@ -1,0 +1,65 @@
+name: Deploy to ECS
+
+on:
+  workflow_run:
+    workflows: ["Backend CI"]
+    branches: [main]
+    types: [completed]
+
+concurrency:
+  group: deploy-ecs
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download JAR
+        uses: actions/download-artifact@v4
+        with:
+          name: pwt-server-jar
+          path: .
+
+      - name: Deploy to ECS
+        env:
+          ECS_HOST: ${{ secrets.ECS_HOST }}
+          ECS_USER: ${{ secrets.ECS_USER }}
+          ECS_SSH_KEY: ${{ secrets.ECS_SSH_KEY }}
+        run: |
+          # Write SSH key (printf preserves PEM line breaks)
+          printf '%s\n' "$ECS_SSH_KEY" > ssh_key && chmod 600 ssh_key
+          SSH_OPTS="-o StrictHostKeyChecking=accept-new -i ssh_key"
+
+          # Stop service before copying JAR
+          echo "Stopping pwt-server..."
+          ssh $SSH_OPTS "$ECS_USER@$ECS_HOST" "sudo systemctl stop pwt-server"
+
+          # Copy JAR
+          echo "Copying JAR..."
+          scp $SSH_OPTS pwt-server-1.0.0.jar "$ECS_USER@$ECS_HOST:/opt/pwt-server/pwt-server.jar"
+
+          # Start service
+          echo "Starting pwt-server..."
+          ssh $SSH_OPTS "$ECS_USER@$ECS_HOST" "sudo systemctl start pwt-server"
+
+          # Health check — wait up to 60s for service
+          echo "Waiting for service to become healthy..."
+          sleep 10
+          for i in $(seq 1 10); do
+            if curl -sk -o /dev/null -w "%{http_code}" "https://$ECS_HOST/api/v1/health" --max-time 5 2>/dev/null | grep -q 200; then
+              echo "Health check passed — deploy successful"
+              exit 0
+            fi
+            echo "  Attempt $i/10 — not ready yet"
+            sleep 5
+          done
+          echo "Health check failed — service may be down"
+          exit 1
+
+      - name: Cleanup SSH key
+        if: always()
+        run: rm -f ssh_key

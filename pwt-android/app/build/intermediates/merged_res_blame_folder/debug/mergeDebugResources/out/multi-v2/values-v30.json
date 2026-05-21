@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.qizhi.pwt.app-mergeDebugResources-60:/values-v30/values-v30.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\Hello\\.gradle\\caches\\9.5.1\\transforms\\e59f6743ec6cc36015240e65883dcc4b\\transformed\\material3\\res\\values-v30\\values-v30.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "72",
+                        "endOffsets": "123"
+                    }
+                }
+            ]
+        }
+    ]
+}

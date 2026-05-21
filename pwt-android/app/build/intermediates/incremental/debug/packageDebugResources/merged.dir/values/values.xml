@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#1565C0</color>
+    <color name="ic_launcher_foreground">#FFFFFF</color>
+    <string name="app_name">PWT</string>
+    <string name="gcm_defaultSenderId" translatable="false">000000000000</string>
+    <string name="google_api_key" translatable="false">AIzaSyDummyKeyForLocalBuilds</string>
+    <string name="google_app_id" translatable="false">1:000000000000:android:0000000000000000</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyDummyKeyForLocalBuilds</string>
+    <string name="google_storage_bucket" translatable="false">pwt-android-local.appspot.com</string>
+    <string name="project_id" translatable="false">pwt-android-local</string>
+    <style name="Theme.PWT" parent="Theme.Material3.DayNight.NoActionBar"/>
+</resources>

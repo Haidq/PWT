@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PWT — UX Design Directions</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Noto Sans SC', -apple-system, sans-serif; background: #F8F9FA; color: #1A1C1E; }
+  .header { background: linear-gradient(135deg, #1565C0, #0D47A1); color: #fff; padding: 32px 24px; text-align: center; }
+  .header h1 { font-size: 28px; font-weight: 600; margin-bottom: 8px; }
+  .header p { font-size: 14px; opacity: .85; }
+  .controls { display: flex; gap: 12px; padding: 16px 24px; background: #fff; border-bottom: 1px solid #E0E0E0; overflow-x: auto; }
+  .controls button { padding: 8px 20px; border: 1px solid #D0D0D0; border-radius: 20px; background: #fff; font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; transition: all .15s; }
+  .controls button.active { background: #1565C0; color: #fff; border-color: #1565C0; }
+  .controls button:hover:not(.active) { background: #E3F2FD; }
+  .direction-section { display: none; }
+  .direction-section.active { display: block; }
+
+  .mockup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; padding: 24px; max-width: 1200px; margin: 0 auto; }
+  .phone-frame { width: 340px; height: 700px; background: #fff; border-radius: 32px; box-shadow: 0 8px 40px rgba(0,0,0,0.1); overflow: hidden; position: relative; border: 1px solid #E0E0E0; margin: 0 auto; }
+  .phone-frame .status-bar { height: 36px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; font-size: 11px; color: #666; background: #fff; }
+  .phone-frame .screen-content { padding: 16px; overflow-y: auto; height: calc(100% - 36px); }
+
+  /* Card component */
+  .card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 12px; border: 1px solid #EEF0F2; }
+  .card.shadow { box-shadow: 0 1px 6px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04); border-color: transparent; }
+
+  .chip { display: inline-flex; align-items: center; padding: 4px 14px; border-radius: 16px; font-size: 12px; font-weight: 500; gap: 4px; }
+  .chip-blue { background: #D1E4FF; color: #001D36; }
+  .chip-green { background: #E8F5E9; color: #1B5E20; }
+  .chip-amber { background: #FFF8E1; color: #E65100; }
+  .chip-red { background: #FFEBEE; color: #B71C1C; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 24px; border-radius: 24px; font-size: 14px; font-weight: 500; border: none; cursor: pointer; transition: all .15s; }
+  .btn-primary { background: #1565C0; color: #fff; }
+  .btn-primary:hover { background: #0D47A1; }
+  .btn-outline { background: transparent; color: #1565C0; border: 1px solid #1565C0; }
+
+  .preset-row { display: flex; gap: 8px; margin: 12px 0; }
+  .preset-btn { width: 64px; height: 48px; border-radius: 12px; border: 1px solid #E0E0E0; background: #fff; font-size: 16px; font-weight: 600; color: #1A1C1E; cursor: pointer; transition: all .1s; }
+  .preset-btn.active, .preset-btn:hover { background: #1565C0; color: #fff; border-color: #1565C0; }
+
+  .nav-bar { display: flex; justify-content: space-around; padding: 8px 0; border-top: 1px solid #E0E0E0; margin-top: auto; }
+  .nav-item { text-align: center; font-size: 10px; color: #888; }
+  .nav-item.active { color: #1565C0; }
+  .nav-item i { display: block; font-size: 20px; margin-bottom: 2px; }
+
+  .divider { height: 1px; background: #EEF0F2; margin: 12px 0; }
+
+  .badge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; border-radius: 10px; background: #D32F2F; color: #fff; font-size: 10px; font-weight: 700; padding: 0 6px; }
+
+  .section-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: #888; margin: 16px 0 8px; }
+
+  .direction-desc { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+  .direction-desc h2 { font-size: 22px; margin-bottom: 8px; }
+  .direction-desc p { color: #555; line-height: 1.6; }
+  .principles { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0; }
+  .principles span { background: #E3F2FD; color: #1565C0; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📱 PWT — Design Direction Mockups</h1>
+  <p>Project Working Time · Material Design 3 · Blue Professional Theme</p>
+</div>
+
+<div class="controls">
+  <button class="active" onclick="showDirection('direction-a')">Direction A · Card-First</button>
+  <button onclick="showDirection('direction-b')">Direction B · List-Dense</button>
+  <button onclick="showDirection('direction-c')">Direction C · Bottom Nav</button>
+</div>
+
+<!-- Direction A: Card-First -->
+<div id="direction-a" class="direction-section active">
+  <div class="direction-desc">
+    <h2>Direction A: Card-First</h2>
+    <p>Spacious card-based layout with clear visual separation. Each action is a distinct card — ideal for quick scanning and one-tap actions. Prioritizes the "relieved" emotional goal through airy whitespace and generous touch targets.</p>
+    <div class="principles">
+      <span>Airy whitespace</span>
+      <span>Card separation</span>
+      <span>Generous targets</span>
+      <span>Speed-focused</span>
+    </div>
+  </div>
+  <div class="mockup-grid">
+    <!-- Mockup 1: Team Member Home -->
+    <div class="phone-frame">
+      <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+      <div class="screen-content">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <h2 style="font-size:20px;font-weight:600;">My Projects</h2>
+          <span class="chip chip-blue">👤 Xiaoqin</span>
+        </div>
+        <p style="font-size:13px;color:#888;margin-bottom:12px;">Today · <strong>May 14</strong></p>
+
+        <div class="card shadow" style="border-left:4px solid #1565C0;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+            <span style="font-weight:600;">Project Alpha</span>
+            <span class="chip chip-blue">Development</span>
+          </div>
+          <p style="font-size:13px;color:#666;">Customer portal backend APIs</p>
+          <div style="margin-top:10px;"><button class="btn btn-primary" style="width:100%;">Log Time</button></div>
+        </div>
+
+        <div class="card shadow">
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+            <span style="font-weight:600;">Project Beta</span>
+            <span class="chip chip-amber">Maintenance</span>
+          </div>
+          <p style="font-size:13px;color:#666;">Legacy system bug fixes</p>
+          <div style="margin-top:10px;"><button class="btn btn-outline" style="width:100%;">Log Time</button></div>
+        </div>
+
+        <div class="card shadow">
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+            <span style="font-weight:600;">Internal Tools</span>
+            <span class="chip chip-green">UI Updates</span>
+          </div>
+          <p style="font-size:13px;color:#666;">Component library migration</p>
+          <div style="margin-top:10px;"><button class="btn btn-outline" style="width:100%;">Log Time</button></div>
+        </div>
+
+        <p style="text-align:center;font-size:12px;color:#aaa;margin-top:12px;">📋 Today's entries: 0 · Pending</p>
+      </div>
+    </div>
+
+    <!-- Mockup 2: Time Entry Form -->
+    <div class="phone-frame">
+      <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+      <div class="screen-content">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+          <span style="font-size:22px;cursor:pointer;">←</span>
+          <h2 style="font-size:18px;font-weight:600;">Log Hours</h2>
+        </div>
+
+        <div class="card shadow" style="background:#F0F6FF;">
+          <span style="font-size:13px;color:#666;">Project</span>
+          <p style="font-size:16px;font-weight:600;">Project Alpha</p>
+        </div>
+
+        <div style="display:flex;gap:8px;margin:12px 0;">
+          <span class="chip chip-blue" style="font-size:14px;padding:6px 16px;">📅 Today</span>
+          <span class="chip" style="border:1px solid #D0D0D0;font-size:14px;padding:6px 16px;">← Back</span>
+        </div>
+
+        <div style="text-align:center;margin:16px 0;">
+          <span style="font-size:36px;font-weight:700;color:#1565C0;">0</span>
+          <span style="font-size:18px;color:#888;">.0 h</span>
+        </div>
+
+        <div class="preset-row">
+          <button class="preset-btn">1h</button>
+          <button class="preset-btn">2h</button>
+          <button class="preset-btn">4h</button>
+          <button class="preset-btn">8h</button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0;">
+          <button class="preset-btn">1</button>
+          <button class="preset-btn">2</button>
+          <button class="preset-btn">3</button>
+          <button class="preset-btn">4</button>
+          <button class="preset-btn">5</button>
+          <button class="preset-btn">6</button>
+          <button class="preset-btn">7</button>
+          <button class="preset-btn">8</button>
+          <button class="preset-btn">9</button>
+          <button class="preset-btn" style="visibility:hidden;"></button>
+          <button class="preset-btn">0</button>
+          <button class="preset-btn">⌫</button>
+        </div>
+
+        <input type="text" placeholder="Add a note (optional)" style="width:100%;padding:12px;border:1px solid #E0E0E0;border-radius:12px;font-size:14px;margin:8px 0;">
+        <button class="btn btn-primary" style="width:100%;margin-top:8px;">✓ Submit</button>
+      </div>
+    </div>
+
+    <!-- Mockup 3: PM Approval -->
+    <div class="phone-frame">
+      <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+      <div class="screen-content">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <h2 style="font-size:20px;font-weight:600;">Approvals</h2>
+          <span class="chip chip-blue">👤 PM · Jiawei</span>
+        </div>
+        <div style="display:flex;gap:4px;margin-bottom:16px;">
+          <span class="chip chip-amber" style="padding:6px 16px;">🔴 3 pending</span>
+        </div>
+
+        <div class="card shadow" style="border-left:4px solid #F9A825;">
+          <div style="display:flex;justify-content:space-between;">
+            <span style="font-weight:600;">Xiaoqin</span>
+            <span class="chip chip-amber">Pending</span>
+          </div>
+          <p style="font-size:13px;color:#666;margin:4px 0;">Project Alpha · 6h · May 14</p>
+          <p style="font-size:12px;color:#888;">"API integration work"</p>
+        </div>
+
+        <div class="card shadow" style="border-left:4px solid #F9A825;">
+          <div style="display:flex;justify-content:space-between;">
+            <span style="font-weight:600;">Wei</span>
+            <span class="chip chip-amber">Pending</span>
+          </div>
+          <p style="font-size:13px;color:#666;margin:4px 0;">Project Beta · 4h · May 14</p>
+          <p style="font-size:12px;color:#888;">"Bug fix investigation"</p>
+        </div>
+
+        <div style="margin-top:8px;"><button class="btn btn-primary" style="width:100%;">Review All (3)</button></div>
+
+        <div class="card shadow" style="margin-top:20px;background:#F5F9FF;">
+          <span class="section-label">This Week Summary</span>
+          <div style="display:flex;justify-content:space-between;margin:8px 0;">
+            <span>Project Alpha</span><span style="font-weight:600;">18h / 40h</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span>Project Beta</span><span style="font-weight:600;">12h / 40h</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Direction B: List-Dense -->
+<div id="direction-b" class="direction-section">
+  <div class="direction-desc">
+    <h2>Direction B: List-Dense</h2>
+    <p>Efficient list-based layout with compact rows and minimal chrome. Shows more data at a glance — ideal for PMs and power users who want to scan and act quickly. Prioritizes the "confident" emotional goal through data density and structure.</p>
+    <div class="principles">
+      <span>Data density</span>
+      <span>Scan efficiency</span>
+      <span>Minimal chrome</span>
+      <span>Power-user ready</span>
+    </div>
+  </div>
+  <div class="mockup-grid">
+    <!-- Mockup 1: Compact Dashboard -->
+    <div class="phone-frame">
+      <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+      <div class="screen-content" style="padding:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h2 style="font-size:18px;font-weight:600;">PWT</h2>
+          <span style="font-size:13px;color:#1565C0;">Jiawei ▼</span>
+        </div>
+        <div style="display:flex;gap:8px;margin:12px 0;">
+          <div style="flex:1;background:#E8F0FE;padding:10px;border-radius:8px;text-align:center;">
+            <span style="font-size:18px;font-weight:700;color:#1565C0;">18</span>
+            <p style="font-size:11px;color:#666;">Pending</p>
+          </div>
+          <div style="flex:1;background:#E8F5E9;padding:10px;border-radius:8px;text-align:center;">
+            <span style="font-size:18px;font-weight:700;color:#2E7D32;">42</span>
+            <p style="font-size:11px;color:#666;">Approved</p>
+          </div>
+          <div style="flex:1;background:#FFF8E1;padding:10px;border-radius:8px;text-align:center;">
+            <span style="font-size:18px;font-weight:700;color:#E65100;">3</span>
+            <p style="font-size:11px;color:#666;">Rejected</p>
+          </div>
+        </div>
+
+        <span class="section-label">Pending Approvals</span>
+        <div style="display:grid;gap:6px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:#fff;border-radius:6px;">
+            <div><span style="font-weight:500;">Xiaoqin</span><span style="font-size:12px;color:#888;margin-left:8px;">Project Alpha · 6h</span></div>
+            <span class="chip chip-amber" style="font-size:10px;">Pending</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:#fff;border-radius:6px;">
+            <div><span style="font-weight:500;">Wei</span><span style="font-size:12px;color:#888;margin-left:8px;">Project Beta · 4h</span></div>
+            <span class="chip chip-amber" style="font-size:10px;">Pending</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:#fff;border-radius:6px;">
+            <div><span style="font-weight:500;">Li</span><span style="font-size:12px;color:#888;margin-left:8px;">Alpha · 3.5h</span></div>
+            <span class="chip chip-amber" style="font-size:10px;">Pending</span>
+          </div>
+        </div>
+
+        <span class="section-label" style="margin-top:12px;">Recent Activity</span>
+        <div style="display:grid;gap:4px;">
+          <div style="display:flex;justify-content:space-between;padding:6px 8px;font-size:13px;">
+            <span>Xiaoqin</span><span style="color:#2E7D32;">✓ Approved</span><span style="font-size:11px;color:#888;">2m ago</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:6px 8px;font-size:13px;">
+            <span>Wei</span><span style="color:#B71C1C;">✗ Rejected</span><span style="font-size:11px;color:#888;">15m ago</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mockup 2: Entry List View -->
+    <div class="phone-frame">
+      <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+      <div class="screen-content" style="padding:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+          <span style="font-size:18px;cursor:pointer;">←</span>
+          <h2 style="font-size:16px;font-weight:600;">Entry Detail</h2>
+        </div>
+
+        <div style="display:grid;gap:8px;">
+          <div style="display:flex;gap:8px;">
+            <div style="width:4px;height:auto;background:#F9A825;border-radius:2px;"></div>
+            <div style="flex:1;padding:8px;background:#fff;border-radius:8px;">
+              <div style="display:flex;justify-content:space-between;">
+                <span style="font-weight:600;">Xiaoqin</span>
+                <span class="chip chip-amber" style="font-size:10px;">Pending</span>
+              </div>
+              <p style="font-size:13px;">Project Alpha · <strong>6h</strong></p>
+              <p style="font-size:12px;color:#888;">"API integration work — auth module"</p>
+              <p style="font-size:11px;color:#aaa;">Submitted: 5m ago</p>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:12px;margin:8px 0;">
+            <button class="btn btn-primary" style="flex:1;padding:10px;">✓ Approve</button>
+            <button class="btn btn-outline" style="flex:1;padding:10px;">✗ Reject</button>
+          </div>
+
+          <textarea placeholder="Rejection comment (required for reject)" style="width:100%;padding:10px;border:1px solid #E0E0E0;border-radius:8px;font-size:13px;min-height:60px;"></textarea>
+        </div>
+
+        <div class="card shadow" style="margin-top:16px;">
+          <span class="section-label">Today's Team Summary</span>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:13px;margin-top:8px;">
+            <span>Xiaoqin:</span><span style="text-align:right;">6h ✅</span>
+            <span>Wei:</span><span style="text-align:right;">4h ⏳</span>
+            <span>Li:</span><span style="text-align:right;">3.5h ⏳</span>
+            <span>Zhang:</span><span style="text-align:right;">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mockup 3: PMO Summary -->
+    <div class="phone-frame">
+      <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+      <div class="screen-content" style="padding:12px;">
+        <h2 style="font-size:18px;font-weight:600;margin-bottom:12px;">📊 Project Overview</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+          <button class="btn btn-outline" style="padding:6px 14px;font-size:12px;">Week</button>
+          <button class="btn btn-primary" style="padding:6px 14px;font-size:12px;">Month</button>
+          <button class="btn btn-outline" style="padding:6px 14px;font-size:12px;">Quarter</button>
+        </div>
+
+        <div class="card" style="border-left:4px solid #1565C0;">
+          <div style="display:flex;justify-content:space-between;">
+            <span style="font-weight:600;">Project Alpha</span>
+            <span style="font-size:13px;color:#1565C0;font-weight:500;">72h / 160h</span>
+          </div>
+          <div style="height:6px;background:#E0E0E0;border-radius:3px;margin:8px 0;">
+            <div style="width:45%;height:100%;background:#1565C0;border-radius:3px;"></div>
+          </div>
+          <p style="font-size:12px;color:#888;">Budget: 45% used · 22 days remaining</p>
+        </div>
+
+        <div class="card" style="border-left:4px solid #F9A825;">
+          <div style="display:flex;justify-content:space-between;">
+            <span style="font-weight:600;">Project Beta</span>
+            <span style="font-size:13px;color:#E65100;font-weight:500;">48h / 80h</span>
+          </div>
+          <div style="height:6px;background:#E0E0E0;border-radius:3px;margin:8px 0;">
+            <div style="width:60%;height:100%;background:#F9A825;border-radius:3px;"></div>
+          </div>
+          <p style="font-size:12px;color:#888;">Budget: 60% used · 10 days remaining</p>
+        </div>
+
+        <button class="btn btn-outline" style="width:100%;margin-top:8px;">📥 Export Report</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Direction C: Bottom Nav -->
+<div id="direction-c" class="direction-section">
+  <div class="direction-desc">
+    <h2>Direction C: Bottom Navigation</h2>
+    <p>Tab-based navigation with a persistent bottom bar. Each role sees contextually relevant tabs. Combines the spaciousness of card-first with the quick switching of list-dense. Best balance of scan-ability and tap-ability.</p>
+    <div class="principles">
+      <span>Tab navigation</span>
+      <span>Context switching</span>
+      <span>Balanced density</span>
+      <span>Role-adapted</span>
+    </div>
+  </div>
+  <div class="mockup-grid">
+    <!-- Mockup 1: Home Tab -->
+    <div class="phone-frame">
+      <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+      <div class="screen-content" style="display:flex;flex-direction:column;height:calc(100% - 36px);">
+        <div style="flex:1;overflow-y:auto;padding-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <h2 style="font-size:20px;font-weight:600;">PWT</h2>
+            <span style="font-size:13px;color:#1565C0;">Xiaoqin</span>
+          </div>
+
+          <div style="background:linear-gradient(135deg,#E3F2FD,#BBDEFB);border-radius:16px;padding:16px;margin-bottom:16px;">
+            <p style="font-size:13px;color:#1565C0;">Good afternoon, Xiaoqin 👋</p>
+            <p style="font-size:24px;font-weight:700;color:#0D47A1;margin:4px 0;">Log today's hours</p>
+            <p style="font-size:13px;color:#1565C0;">You haven't logged yet for May 14</p>
+            <button class="btn btn-primary" style="margin-top:12px;padding:8px 24px;">➕ Log Time</button>
+          </div>
+
+          <span class="section-label">My Projects</span>
+          <div class="card shadow" style="display:flex;gap:12px;align-items:center;">
+            <div style="width:40px;height:40px;border-radius:12px;background:#D1E4FF;display:flex;align-items:center;justify-content:center;font-weight:700;color:#1565C0;">A</div>
+            <div style="flex:1;"><span style="font-weight:600;">Project Alpha</span><p style="font-size:12px;color:#888;">Today: 0h logged</p></div>
+            <span style="font-size:20px;color:#bbb;">›</span>
+          </div>
+          <div class="card shadow" style="display:flex;gap:12px;align-items:center;">
+            <div style="width:40px;height:40px;border-radius:12px;background:#E8F5E9;display:flex;align-items:center;justify-content:center;font-weight:700;color:#2E7D32;">B</div>
+            <div style="flex:1;"><span style="font-weight:600;">Project Beta</span><p style="font-size:12px;color:#888;">Today: 0h logged</p></div>
+            <span style="font-size:20px;color:#bbb;">›</span>
+          </div>
+
+          <div class="card shadow" style="background:#FFF8E1;margin-top:12px;">
+            <span style="font-size:13px;">📋 Today's log</span>
+            <p style="font-size:12px;color:#888;margin-top:4px;">No entries yet for today. Tap "Log Time" above to get started.</p>
+          </div>
+        </div>
+
+        <div class="nav-bar">
+          <div class="nav-item active"><span style="font-size:20px;">🏠</span><br>Home</div>
+          <div class="nav-item"><span style="font-size:20px;">📋</span><br>Entries</div>
+          <div class="nav-item"><span style="font-size:20px;">📊</span><br>Summary</div>
+          <div class="nav-item"><span style="font-size:20px;">👤</span><br>Profile</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mockup 2: Review Tab -->
+    <div class="phone-frame">
+      <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+      <div class="screen-content" style="display:flex;flex-direction:column;height:calc(100% - 36px);">
+        <div style="flex:1;overflow-y:auto;padding-bottom:8px;">
+          <h2 style="font-size:20px;font-weight:600;margin-bottom:12px;">Review</h2>
+          <div class="card shadow" style="border-left:4px solid #F9A825;">
+            <div style="display:flex;justify-content:space-between;">
+              <span style="font-weight:600;">Xiaoqin</span>
+              <span class="chip chip-amber">Pending</span>
+            </div>
+            <p style="font-size:13px;">Project Alpha · <strong>6h</strong></p>
+            <p style="font-size:12px;color:#666;">"API integration — auth module development"</p>
+            <div style="display:flex;gap:8px;margin-top:10px;">
+              <button style="flex:1;padding:10px;border:1px solid #2E7D32;border-radius:8px;color:#2E7D32;background:#fff;font-weight:600;font-size:13px;">✓ Approve</button>
+              <button style="flex:1;padding:10px;border:1px solid #D32F2F;border-radius:8px;color:#D32F2F;background:#fff;font-weight:600;font-size:13px;">✗ Reject</button>
+            </div>
+          </div>
+          <div class="card shadow" style="border-left:4px solid #F9A825;">
+            <div style="display:flex;justify-content:space-between;">
+              <span style="font-weight:600;">Wei</span>
+              <span class="chip chip-amber">Pending</span>
+            </div>
+            <p style="font-size:13px;">Project Beta · <strong>4h</strong></p>
+            <p style="font-size:12px;color:#666;">"Bug fix — payment module null check"</p>
+            <div style="display:flex;gap:8px;margin-top:10px;">
+              <button style="flex:1;padding:10px;border:1px solid #2E7D32;border-radius:8px;color:#2E7D32;background:#fff;font-weight:600;font-size:13px;">✓ Approve</button>
+              <button style="flex:1;padding:10px;border:1px solid #D32F2F;border-radius:8px;color:#D32F2F;background:#fff;font-weight:600;font-size:13px;">✗ Reject</button>
+            </div>
+          </div>
+          <div class="card shadow" style="border-left:4px solid #2E7D32;">
+            <div style="display:flex;justify-content:space-between;">
+              <span style="font-weight:600;">Li</span>
+              <span class="chip chip-green">Approved</span>
+            </div>
+            <p style="font-size:13px;">Project Alpha · <strong>3.5h</strong></p>
+            <p style="font-size:12px;color:#888;">Approved 15m ago</p>
+          </div>
+        </div>
+        <div class="nav-bar">
+          <div class="nav-item"><span style="font-size:20px;">🏠</span><br>Home</div>
+          <div class="nav-item active"><span style="font-size:20px;">📋</span><br>Review</div>
+          <div class="nav-item"><span style="font-size:20px;">📊</span><br>Summary</div>
+          <div class="nav-item"><span style="font-size:20px;">👤</span><br>Profile</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mockup 3: Summary Tab -->
+    <div class="phone-frame">
+      <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+      <div class="screen-content" style="display:flex;flex-direction:column;height:calc(100% - 36px);">
+        <div style="flex:1;overflow-y:auto;padding-bottom:8px;">
+          <h2 style="font-size:20px;font-weight:600;margin-bottom:4px;">Summary</h2>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+            <button class="btn btn-outline" style="padding:4px 12px;font-size:11px;">D</button>
+            <button class="btn btn-primary" style="padding:4px 12px;font-size:11px;">W</button>
+            <button class="btn btn-outline" style="padding:4px 12px;font-size:11px;">M</button>
+            <button class="btn btn-outline" style="padding:4px 12px;font-size:11px;">P</button>
+            <span style="margin-left:auto;font-size:12px;color:#1565C0;">▼ Project Alpha</span>
+          </div>
+
+          <div class="card shadow">
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+              <span style="font-weight:600;">Team Hours</span>
+              <span style="font-weight:700;color:#1565C0;">13.5h / week</span>
+            </div>
+            <div style="display:grid;gap:6px;font-size:13px;">
+              <div style="display:flex;justify-content:space-between;"><span>Xiaoqin</span><span>6h ✓</span></div>
+              <div style="display:flex;justify-content:space-between;"><span>Wei</span><span>4h ⏳</span></div>
+              <div style="display:flex;justify-content:space-between;"><span>Li</span><span>3.5h ✓</span></div>
+            </div>
+          </div>
+
+          <div class="card shadow">
+            <span style="font-weight:600;">Budget vs. Actual</span>
+            <p style="font-size:13px;color:#888;margin:4px 0;">Project Alpha · This month</p>
+            <div style="height:6px;background:#E0E0E0;border-radius:3px;margin:8px 0;">
+              <div style="width:45%;height:100%;background:#1565C0;border-radius:3px;"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;">
+              <span>Budget: 160h</span><span>Used: 72h</span><span>Remaining: 88h</span>
+            </div>
+          </div>
+
+          <button class="btn btn-outline" style="width:100%;">📥 Export</button>
+        </div>
+        <div class="nav-bar">
+          <div class="nav-item"><span style="font-size:20px;">🏠</span><br>Home</div>
+          <div class="nav-item"><span style="font-size:20px;">📋</span><br>Review</div>
+          <div class="nav-item active"><span style="font-size:20px;">📊</span><br>Summary</div>
+          <div class="nav-item"><span style="font-size:20px;">👤</span><br>Profile</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showDirection(id) {
+    document.querySelectorAll('.direction-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.controls button').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
+</body>
+</html>

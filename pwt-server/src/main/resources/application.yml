@@ -1,0 +1,43 @@
+app:
+  jwt:
+    secret: "bXktc2VjcmV0LWtleS1mb3Itand0LXNpZ25pbmctbWluaW11bS0zMi1jaGFycy1sb25n"
+    expiration-ms: 86400000
+
+spring:
+  application:
+    name: pwt-server
+  mvc:
+    throw-exception-if-no-handler-found: true
+
+  jackson:
+    time-zone: UTC
+    write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    try-it-out-enabled: true
+  packages-to-scan: com.qizhi.pwt
+  show-actuator: false
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.qizhi.pwt: DEBUG
+    org.springframework.security: INFO
+    org.hibernate.SQL: DEBUG

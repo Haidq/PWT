@@ -1,0 +1,22 @@
+[Unit]
+Description=PWT Server
+After=network.target
+
+[Service]
+Type=simple
+User=pwt
+WorkingDirectory=/opt/pwt-server
+ExecStart=/usr/bin/java -jar /opt/pwt-server/pwt-server.jar --spring.profiles.active=prod
+Restart=on-failure
+RestartSec=10
+EnvironmentFile=/opt/pwt-server/.env
+
+# Graceful shutdown
+TimeoutStopSec=30
+KillMode=process
+
+# File descriptor limits
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
